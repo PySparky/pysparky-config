@@ -72,6 +72,14 @@ def check_source(root: Path) -> str:
     if "There are no runtime dependencies." not in notices:
         fail("THIRD-PARTY-NOTICES.md must state the runtime dependency policy")
 
+    for workflow_name in ("package.yml", "release-validation.yml"):
+        workflow_path = root / ".github" / "workflows" / workflow_name
+        if not workflow_path.is_file():
+            fail(f".github/workflows/{workflow_name} is missing")
+        workflow = workflow_path.read_text(encoding="utf-8")
+        if "license_check_script: scripts/check_license_consistency.py" not in workflow:
+            fail(f"{workflow_name} must run the license check on release validation")
+
     return normalize(license_text)
 
 
