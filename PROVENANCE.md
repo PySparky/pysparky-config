@@ -31,6 +31,7 @@ copied into the package.
 - Apache Hadoop S3A dependency troubleshooting: <https://hadoop.apache.org/docs/current/hadoop-aws/tools/hadoop-aws/troubleshooting_s3a.html>
 - Apache Iceberg Spark catalog configuration: <https://iceberg.apache.org/docs/latest/spark-configuration/>
 - Apache Iceberg AWS dependencies: <https://iceberg.apache.org/docs/latest/aws/>
+- Apache Iceberg 1.12.0 REST signing-region behavior: <https://github.com/apache/iceberg/blob/apache-iceberg-1.12.0/aws/src/main/java/org/apache/iceberg/aws/AwsProperties.java>
 - AWS Glue Iceberg REST endpoint: <https://docs.aws.amazon.com/glue/latest/dg/connect-glu-iceberg-rest.html>
 - AWS S3 Tables Iceberg REST endpoint: <https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-open-source.html>
 - MongoDB Spark Connector configuration: <https://www.mongodb.com/docs/spark-connector/current/configuration/>

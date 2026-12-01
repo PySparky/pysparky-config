@@ -151,6 +151,7 @@ def test_aws_glue_rest_uses_region_and_caller_account_identifier() -> None:
     assert config["spark.sql.catalog.glue_rest.warehouse"] == "<aws-account-id>"
     assert config["spark.sql.catalog.glue_rest.rest.sigv4-enabled"] == "true"
     assert config["spark.sql.catalog.glue_rest.rest.signing-name"] == "glue"
+    assert config["spark.sql.catalog.glue_rest.rest.signing-region"] == "us-west-2"
     assert "AWS_ACCESS_KEY_ID" not in config.values()
 
     with pytest.raises(ValueError, match="AWS region"):

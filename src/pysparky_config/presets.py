@@ -222,6 +222,7 @@ def aws_glue_rest_spark_config(
     prefix = f"spark.sql.catalog.{_catalog_name(catalog_name)}"
     config[f"{prefix}.rest.sigv4-enabled"] = "true"
     config[f"{prefix}.rest.signing-name"] = "glue"
+    config[f"{prefix}.rest.signing-region"] = region
     return config
 
 
