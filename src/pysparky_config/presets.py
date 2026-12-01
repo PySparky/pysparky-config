@@ -78,6 +78,14 @@ def _catalog_uri(value: str) -> str:
     return value
 
 
+def _hive_metastore_uri(value: str) -> str:
+    value = _required_text("catalog_uri", value)
+    parsed = urlsplit(value)
+    if parsed.scheme != "thrift" or not parsed.netloc:
+        raise ValueError("Hive catalog_uri must be an absolute thrift URL")
+    return value
+
+
 def _aws_region(value: str) -> str:
     value = _required_text("region", value)
     if not _AWS_REGION.fullmatch(value):
@@ -107,10 +115,10 @@ def _iceberg_catalog_config(
         if catalog_uri is None:
             raise ValueError("catalog_uri is required for a REST catalog")
         catalog_uri = _catalog_uri(catalog_uri)
-    elif catalog_uri is not None and catalog_type != "hive":
-        raise ValueError("catalog_uri is only used by REST and Hive catalogs")
+    elif catalog_type == "hive" and catalog_uri is not None:
+        catalog_uri = _hive_metastore_uri(catalog_uri)
     elif catalog_uri is not None:
-        catalog_uri = _catalog_uri(catalog_uri)
+        raise ValueError("catalog_uri is only used by REST and Hive catalogs")
 
     packages = [
         (

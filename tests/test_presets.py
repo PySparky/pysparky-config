@@ -57,6 +57,35 @@ def test_rest_catalog_requires_and_emits_uri() -> None:
     assert "spark.sql.defaultCatalog" not in config
 
 
+def test_hive_catalog_accepts_thrift_metastore_uri() -> None:
+    config = iceberg_spark_config(
+        spark_version="3.5",
+        scala_binary_version="2.12",
+        iceberg_version="1.9.1",
+        catalog_name="hive_catalog",
+        catalog_type="hive",
+        catalog_uri="thrift://metastore.example.test:9083",
+        warehouse="s3://<warehouse-bucket>/warehouse",
+    )
+
+    assert config["spark.sql.catalog.hive_catalog.uri"] == (
+        "thrift://metastore.example.test:9083"
+    )
+
+
+def test_hive_catalog_rejects_non_thrift_metastore_uri() -> None:
+    with pytest.raises(ValueError, match="thrift URL"):
+        iceberg_spark_config(
+            spark_version="3.5",
+            scala_binary_version="2.12",
+            iceberg_version="1.9.1",
+            catalog_name="hive_catalog",
+            catalog_type="hive",
+            catalog_uri="https://metastore.example.test",
+            warehouse="warehouse",
+        )
+
+
 @pytest.mark.parametrize(
     ("spark_version", "scala_binary_version"),
     [("4.0", "2.12"), ("3.1", "2.13"), ("3.5.8", "2.12")],
