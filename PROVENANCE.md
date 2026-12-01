@@ -42,6 +42,15 @@ compatibility tables and release availability can change independently; no
 runtime bundle is represented as tested unless a later change records the
 exact host tuple and verification evidence.
 
+## CFG-003 configuration composition
+
+`pysparky_config.composition.compose_spark_configs`, its synthetic tests, and
+the configuration composition guide were independently authored from the
+owner-authored rules in `handoff/02-repository-migration.md`. No implementation,
+tests, examples, or prose were copied from the legacy core or third-party
+projects. The original module and documentation are MIT-licensed under this
+repository's existing scope.
+
 Re-audit provenance before incorporating external implementation, tests,
 fixtures, examples, documentation, or media. Record exact sources, license
 terms, retained notices, and affected files here and in
