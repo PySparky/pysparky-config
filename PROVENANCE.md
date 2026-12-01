@@ -18,6 +18,30 @@ PySparky reusable package workflow at immutable commit
 `b4ae890bded57793705ad7f1e514a6e8741912f3`; its actions run externally and are
 not vendored here.
 
+## CFG-002 technical references
+
+The version-aware factories were written from the owner-authored handoff
+specification and these official technical references. Their property names,
+artifact coordinates, and compatibility notes were consulted as facts; no
+upstream code, examples, prose, tests, or other copyrightable material was
+copied into the package.
+
+- Apache Spark 3.5.8 configuration: <https://spark.apache.org/docs/3.5.8/configuration.html>
+- Apache Hadoop S3A dependencies and version alignment: <https://hadoop.apache.org/docs/current/hadoop-aws/tools/hadoop-aws/index.html>
+- Apache Hadoop S3A dependency troubleshooting: <https://hadoop.apache.org/docs/current/hadoop-aws/tools/hadoop-aws/troubleshooting_s3a.html>
+- Apache Iceberg Spark catalog configuration: <https://iceberg.apache.org/docs/latest/spark-configuration/>
+- Apache Iceberg AWS dependencies: <https://iceberg.apache.org/docs/latest/aws/>
+- Apache Iceberg 1.12.0 REST signing-region behavior: <https://github.com/apache/iceberg/blob/apache-iceberg-1.12.0/aws/src/main/java/org/apache/iceberg/aws/AwsProperties.java>
+- AWS Glue Iceberg REST endpoint: <https://docs.aws.amazon.com/glue/latest/dg/connect-glu-iceberg-rest.html>
+- AWS S3 Tables Iceberg REST endpoint: <https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-integrating-open-source.html>
+- MongoDB Spark Connector configuration: <https://www.mongodb.com/docs/spark-connector/current/configuration/>
+- MongoDB Spark Connector version compatibility and coordinates: <https://www.mongodb.com/docs/spark-connector/current/getting-started/>
+
+The factories render Maven coordinates but do not resolve them. Upstream
+compatibility tables and release availability can change independently; no
+runtime bundle is represented as tested unless a later change records the
+exact host tuple and verification evidence.
+
 Re-audit provenance before incorporating external implementation, tests,
 fixtures, examples, documentation, or media. Record exact sources, license
 terms, retained notices, and affected files here and in

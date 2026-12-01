@@ -2,9 +2,13 @@
 
 The source tree and distributions contain no third-party source code, tests,
 documentation, or assets. There are no runtime dependencies. Configuration
-strings that name external Spark connectors or catalogs will be documented as
-coordinates, not bundled software; the corresponding upstream components keep
-their own license terms.
+strings that name external Spark connectors or catalogs are Maven coordinates,
+not bundled software; the corresponding upstream components keep their own
+license terms.
+
+The official technical documents listed in `PROVENANCE.md` were consulted to
+check configuration keys, artifact naming, and compatibility notes. No text or
+code from those documents is redistributed in this repository.
 
 The PySparky reusable workflow at commit
 `b4ae890bded57793705ad7f1e514a6e8741912f3` invokes:
