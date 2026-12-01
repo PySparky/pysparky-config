@@ -6,8 +6,9 @@ library; using them does not require PySpark, create a Spark session, or
 contact a cloud service.
 
 The package provides explicit-version factories that return plain
-`dict[str, str]` values. It does not import PySpark, create a Spark session,
-resolve Maven artifacts, contact cloud services, or handle credentials.
+`dict[str, str]` values and `compose_spark_configs` for deterministic map
+composition. It does not import PySpark, create a Spark session, resolve Maven
+artifacts, contact cloud services, or handle credentials.
 
 ## Presets
 
@@ -51,13 +52,18 @@ These presets do not add a second independently versioned AWS SDK. MongoDB
 connection URIs and secrets are intentionally not accepted; configure them
 separately using your runtime's secret handling.
 
+The [configuration composition guide](docs/config-composition.md) describes
+scalar conflicts, explicit overrides, stable list merging, and Maven
+coordinate checks.
+
 The `Release validation` workflow runs the supported Python checks and license
 consistency gate for `v*` tags or manual dispatch. It validates release
 artifacts but does not publish them.
 
 See [PROVENANCE.md](PROVENANCE.md) for the official upstream references used
-to verify property names and artifact conventions. CFG-003 will add explicit
-configuration composition and conflict handling.
+to verify property names and artifact conventions. The composition utility
+does not claim that independently selected Spark, Scala, Hadoop, connector, or
+catalog versions are compatible.
 
 ## Development
 
