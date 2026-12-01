@@ -55,3 +55,14 @@ Re-audit provenance before incorporating external implementation, tests,
 fixtures, examples, documentation, or media. Record exact sources, license
 terms, retained notices, and affected files here and in
 `THIRD-PARTY-NOTICES.md`.
+
+## CFG-004 migration and release documentation
+
+The migration mapping was independently written from the owner-authored
+configuration migration specification and an audit of the legacy module's
+public symbol names and behavior. It does not reproduce legacy implementation
+or example text. The legacy repository's CC0-1.0 grant and history remain
+unchanged; this documentation does not claim a transfer or restriction of
+those rights. Release guidance describes the existing validation workflow and
+the external PyPI ownership/publisher checks; it does not claim that a package
+has been published.

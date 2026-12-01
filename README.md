@@ -56,6 +56,12 @@ The [configuration composition guide](docs/config-composition.md) describes
 scalar conflicts, explicit overrides, stable list merging, and Maven
 coordinate checks.
 
+The [migration guide](docs/migration.md) maps the legacy configuration symbols
+to this package and calls out API and behavior changes. This repository has not
+published a PyPI release; follow the
+[release checklist](docs/release-checklist.md) before advertising a
+`pip install` command.
+
 The `Release validation` workflow runs the supported Python checks and license
 consistency gate for `v*` tags or manual dispatch. It validates release
 artifacts but does not publish them.
