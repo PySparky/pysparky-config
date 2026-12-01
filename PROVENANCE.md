@@ -66,3 +66,7 @@ unchanged; this documentation does not claim a transfer or restriction of
 those rights. Release guidance describes the existing validation workflow and
 the external PyPI ownership/publisher checks; it does not claim that a package
 has been published.
+
+The repository-level `AGENTS.md` was written from PySparky issue #11 and the
+owner's one-board decision. It is original project guidance; no third-party
+policy text or implementation code was copied, and no license scope changed.
